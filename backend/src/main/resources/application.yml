@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: shaccp-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shaccp
+    username: postgres
+    password: tori0203
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.shaccp.backend.dto
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+logging:
+  level:
+    com.shaccp: DEBUG

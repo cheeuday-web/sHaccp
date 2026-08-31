@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.shaccp.backend.mapper.ClsItemMapper">
+
+    <select id="selectClsItemList" parameterType="ClsItemDto" resultType="ClsItemDto">
+        SELECT
+            item_cls_cd,
+            item_cls_nm,
+            item_cls_lvl,
+            item_cls_spec,
+            upper_item_cls_cd,
+            sort_seq,
+            use_yn,
+            TO_CHAR(reg_dt, 'YYYY-MM-DD HH24:MI:SS') AS reg_dt,
+            reg_user_id,
+            TO_CHAR(upd_dt, 'YYYY-MM-DD HH24:MI:SS') AS upd_dt,
+            upd_user_id
+        FROM tb_cls_item
+        <where>
+            <if test="itemClsCd != null and itemClsCd != ''">
+                AND item_cls_cd LIKE '%' || #{itemClsCd} || '%'
+            </if>
+            <if test="itemClsNm != null and itemClsNm != ''">
+                AND item_cls_nm LIKE '%' || #{itemClsNm} || '%'
+            </if>
+            <if test="itemClsSpec != null and itemClsSpec != ''">
+                AND item_cls_spec LIKE '%' || #{itemClsSpec} || '%'
+            </if>
+            <if test="useYn != null and useYn != ''">
+                AND use_yn = #{useYn}
+            </if>
+            <!-- regDtFrom/updDtFrom: 'YYYY-MM-DD'(자정 기준) 또는 'YYYY-MM-DD HH:MI:SS'(정확한 시각) 모두 허용 -->
+            <if test="regDtFrom != null and regDtFrom != ''">
+                AND reg_dt &gt;= CAST(#{regDtFrom} AS TIMESTAMP)
+            </if>
+            <!-- regDtTo: 날짜만 주어지면 해당 날짜 끝까지 포함, 시각까지 주어지면 그 시각 이전(미포함)까지만 -->
+            <if test="regDtTo != null and regDtTo != '' and regDtTo.length() == 10">
+                AND reg_dt &lt; CAST(#{regDtTo} AS DATE) + 1
+            </if>
+            <if test="regDtTo != null and regDtTo != '' and regDtTo.length() > 10">
+                AND reg_dt &lt; CAST(#{regDtTo} AS TIMESTAMP)
+            </if>
+            <if test="updDtFrom != null and updDtFrom != ''">
+                AND upd_dt &gt;= CAST(#{updDtFrom} AS TIMESTAMP)
+            </if>
+            <if test="updDtTo != null and updDtTo != '' and updDtTo.length() == 10">
+                AND upd_dt &lt; CAST(#{updDtTo} AS DATE) + 1
+            </if>
+            <if test="updDtTo != null and updDtTo != '' and updDtTo.length() > 10">
+                AND upd_dt &lt; CAST(#{updDtTo} AS TIMESTAMP)
+            </if>
+        </where>
+        ORDER BY item_cls_cd
+    </select>
+
+    <select id="selectNextItemClsCd" resultType="String">
+        SELECT LPAD(
+            CAST(COALESCE(MAX(CAST(item_cls_cd AS INTEGER)), 0) + 1 AS VARCHAR),
+            6, '0'
+        )
+        FROM tb_cls_item
+    </select>
+
+    <insert id="insertClsItem" parameterType="ClsItemDto">
+        INSERT INTO tb_cls_item (
+            item_cls_cd, item_cls_nm, item_cls_lvl, item_cls_spec, upper_item_cls_cd,
+            sort_seq, use_yn, reg_dt, reg_user_id
+        ) VALUES (
+            #{itemClsCd}, #{itemClsNm}, #{itemClsLvl}, #{itemClsSpec},
+            NULLIF(#{upperItemClsCd}, ''), #{sortSeq},
+            COALESCE(#{useYn}, 'Y'), NOW(), #{regUserId}
+        )
+    </insert>
+
+    <update id="updateClsItem" parameterType="ClsItemDto">
+        UPDATE tb_cls_item
+        SET
+            item_cls_nm       = #{itemClsNm},
+            item_cls_lvl      = #{itemClsLvl},
+            item_cls_spec     = #{itemClsSpec},
+            upper_item_cls_cd = NULLIF(#{upperItemClsCd}, ''),
+            sort_seq          = #{sortSeq},
+            use_yn            = #{useYn},
+            upd_dt            = NOW(),
+            upd_user_id       = #{updUserId}
+        WHERE item_cls_cd = #{itemClsCd}
+    </update>
+
+    <delete id="deleteClsItem" parameterType="String">
+        DELETE FROM tb_cls_item WHERE item_cls_cd = #{itemClsCd}
+    </delete>
+
+</mapper>

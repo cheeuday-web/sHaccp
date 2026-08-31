@@ -1,0 +1,391 @@
+/* ===== 페이지 전체 ===== */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  font-size: 13px;
+}
+
+/* ===== 상단 헤더 ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 52px;
+  background: #1a2236;
+  flex-shrink: 0;
+}
+
+.headerLeft h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.breadcrumb {
+  margin: 0;
+  font-size: 11px;
+  color: #8fa3bf;
+}
+
+.headerBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.btnNew {
+  padding: 6px 14px;
+  background: #2d3a50;
+  color: #fff;
+  border: 1px solid #4a5a74;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.btnNew:hover { background: #3d4f6a; }
+
+.btnSave {
+  padding: 6px 16px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.btnSave:hover { background: #1d4ed8; }
+
+.btnDel {
+  padding: 6px 16px;
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.btnDel:hover { background: #b91c1c; }
+
+/* ===== 콘텐츠 영역 ===== */
+.content {
+  flex: 1;
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== 검색 카드 ===== */
+.searchCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 14px 20px;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchRow label {
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.searchRow input {
+  width: 160px;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #374151;
+}
+.searchRow input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+.btnQuery {
+  padding: 6px 18px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.btnQuery:hover { background: #1d4ed8; }
+
+.btnReset {
+  padding: 6px 14px;
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btnReset:hover { background: #f9fafb; }
+
+/* ===== 결과 정보 바 ===== */
+.resultBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #374151;
+  padding: 0 2px;
+}
+
+.resultCount { font-weight: 500; }
+.resultCount strong { color: #2563eb; font-weight: 700; }
+
+.newRowLegend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #92400e;
+  font-size: 12px;
+}
+.legendBox {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #d97706;
+  background: #fffbeb;
+  display: inline-block;
+}
+
+/* ===== 그리드 래퍼 ===== */
+.gridWrap {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #000;
+}
+
+.grid thead tr {
+  background: #f3f4f6;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.grid th {
+  padding: 9px 10px;
+  text-align: center;
+  font-weight: 600;
+  color: #374151;
+  border-right: 1px solid #e5e7eb;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.grid th:last-child { border-right: none; }
+
+.required { color: #ef4444; margin-left: 2px; }
+
+.grid td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #f3f4f6;
+  border-right: 1px solid #f3f4f6;
+  vertical-align: middle;
+  text-align: center;
+}
+.grid td:last-child { border-right: none; }
+
+.grid tbody tr:hover { background: #f8faff; }
+
+/* 신규 행 */
+.newRow { background: #fffbeb !important; }
+.newRow:hover { background: #fef3c7 !important; }
+
+/* 수정 행 */
+.modifiedRow { background: #eff6ff !important; }
+
+/* 읽기전용 셀 */
+.tdReadOnly {
+  color: #6b7280;
+  font-size: 12px;
+}
+.tdReadOnly.autoText { color: #9ca3af; font-style: italic; }
+
+/* 좌측 정렬 셀 */
+.tdLeft { text-align: left !important; }
+
+/* ===== 인라인 편집 입력 ===== */
+.cellInput {
+  width: 100%;
+  padding: 4px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  font-size: 12px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #374151;
+}
+.cellInput:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.cellInputNum {
+  width: 70px;
+  padding: 4px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  background: #fff;
+  color: #374151;
+}
+.cellInputNum:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.cellSelect {
+  padding: 4px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  font-size: 12px;
+  background: #fff;
+  color: #374151;
+  min-width: 80px;
+}
+.cellSelect:focus { outline: none; border-color: #2563eb; }
+
+/* 상위분류코드 + 검색버튼 */
+.upperCdGroup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.upperCdGroup input { flex: 1; }
+.btnSearch {
+  padding: 3px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  background: #f9fafb;
+  cursor: pointer;
+  font-size: 12px;
+  color: #6b7280;
+}
+.btnSearch:hover { background: #e5e7eb; }
+
+/* ===== 분류레벨 배지 ===== */
+.badgePrimary {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #dbeafe;
+  color: #1e40af;
+}
+.badgeSuccess {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #dcfce7;
+  color: #166534;
+}
+.badgePurple {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+/* ===== 사용여부 뱃지 ===== */
+.useY {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.useN {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #6b7280;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ===== 빈 데이터 ===== */
+.empty {
+  text-align: center !important;
+  padding: 48px 0 !important;
+  color: #9ca3af;
+}
+
+/* ===== 하단 바 ===== */
+.footer {
+  padding: 10px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pageBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #fff;
+  font-size: 12px;
+  color: #374151;
+}
+.pageBtnActive {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
